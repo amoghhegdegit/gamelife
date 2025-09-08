@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Life Clone - Life Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen active">
+            <div class="header-controls">
+                <h1>🎮 Game Life Simulator</h1>
+                <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            </div>
+            <p>Loading...</p>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen">
+            <h1>Game Life Clone</h1>
+            <div class="menu-buttons">
+                <button id="new-life-btn" class="menu-btn">New Life</button>
+                <button id="continue-btn" class="menu-btn">Continue</button>
+                <button id="settings-btn" class="menu-btn">Settings</button>
+            </div>
+        </div>
+
+        <!-- Character Creation -->
+        <div id="character-creation" class="screen">
+            <h2>Create Your Character</h2>
+            <div class="character-info">
+                <div class="character-avatar">
+                    <div id="avatar-display">👶</div>
+                </div>
+                <div class="character-details">
+                    <div class="detail-row">
+                        <label>Name:</label>
+                        <input type="text" id="character-name" placeholder="Enter name">
+                    </div>
+                    <div class="detail-row">
+                        <label>Gender:</label>
+                        <select id="character-gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="detail-row">
+                        <label>Country:</label>
+                        <select id="character-country">
+                            <option value="usa">United States</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="canada">Canada</option>
+                            <option value="australia">Australia</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-preview">
+                <div class="stat">
+                    <span>Health:</span>
+                    <div class="stat-bar"><div id="health-preview" class="stat-fill"></div></div>
+                    <span id="health-value">100%</span>
+                </div>
+                <div class="stat">
+                    <span>Happiness:</span>
+                    <div class="stat-bar"><div id="happiness-preview" class="stat-fill"></div></div>
+                    <span id="happiness-value">100%</span>
+                </div>
+                <div class="stat">
+                    <span>Intelligence:</span>
+                    <div class="stat-bar"><div id="intelligence-preview" class="stat-fill"></div></div>
+                    <span id="intelligence-value">50%</span>
+                </div>
+                <div class="stat">
+                    <span>Looks:</span>
+                    <div class="stat-bar"><div id="looks-preview" class="stat-fill"></div></div>
+                    <span id="looks-value">50%</span>
+                </div>
+            </div>
+            <div class="creation-buttons">
+                <button id="randomize-btn" class="action-btn">Randomize</button>
+                <button id="start-life-btn" class="action-btn primary">Start Life</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- Character Info Panel -->
+            <div class="character-panel">
+                <div class="character-header">
+                    <div class="character-avatar-small">
+                        <span id="game-avatar">👶</span>
+                    </div>
+                    <div class="character-basic-info">
+                        <h3 id="game-character-name">Baby</h3>
+                        <p id="game-character-age">Age: 0</p>
+                        <p id="game-character-money">Money: $0</p>
+                    </div>
+                </div>
+                
+                <!-- Stats -->
+                <div class="stats-container">
+                    <div class="stat">
+                        <span>Health:</span>
+                        <div class="stat-bar"><div id="game-health" class="stat-fill"></div></div>
+                        <span id="game-health-value">100%</span>
+                    </div>
+                    <div class="stat">
+                        <span>Happiness:</span>
+                        <div class="stat-bar"><div id="game-happiness" class="stat-fill"></div></div>
+                        <span id="game-happiness-value">100%</span>
+                    </div>
+                    <div class="stat">
+                        <span>Intelligence:</span>
+                        <div class="stat-bar"><div id="game-intelligence" class="stat-fill"></div></div>
+                        <span id="game-intelligence-value">50%</span>
+                    </div>
+                    <div class="stat">
+                        <span>Looks:</span>
+                        <div class="stat-bar"><div id="game-looks" class="stat-fill"></div></div>
+                        <span id="game-looks-value">50%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Game Area -->
+            <div class="game-main">
+                <!-- Life Events -->
+                <div class="life-events">
+                    <div id="current-event" class="event-card">
+                        <p id="event-text">You were born! Welcome to life.</p>
+                        <div id="event-choices" class="event-choices">
+                            <!-- Dynamic choices will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-panel">
+                    <div class="action-row">
+                        <button id="age-up-btn" class="action-btn primary">Age Up</button>
+                        <button id="activities-btn" class="action-btn">Activities</button>
+                        <button id="relationships-btn" class="action-btn">Relationships</button>
+                    </div>
+                    <div class="action-row">
+                        <button id="education-btn" class="action-btn">Education</button>
+                        <button id="career-btn" class="action-btn">Career</button>
+                        <button id="assets-btn" class="action-btn">Assets</button>
+                    </div>
+                    <div class="action-row">
+                        <button id="health-btn" class="action-btn">Health</button>
+                        <button id="pets-btn" class="action-btn">Pets</button>
+                        <button id="social-btn" class="action-btn">Social</button>
+                    </div>
+                    <div class="action-row">
+                        <button onclick="game.showInheritanceMenu()">💰 Inheritance</button>
+                        <button onclick="game.showBusinessMenu()">🏢 Business</button>
+                        <button onclick="game.showSportsMenu()">⚽ Sports</button>
+                        <button onclick="game.showMusicMenu()">🎵 Music</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Menu -->
+            <div class="bottom-menu">
+                <button id="save-btn" class="menu-btn-small">Save</button>
+                <button id="load-btn" class="menu-btn-small">Load</button>
+                <button id="restart-btn" class="menu-btn-small">Restart</button>
+                <button id="main-menu-btn" class="menu-btn-small">Menu</button>
+            </div>
+        </div>
+
+        <!-- Modal for Activities/Relationships/etc -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="modal-body">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Container -->
+        <div id="notification-container" class="notification-container"></div>
+
+        <!-- Achievement Popup -->
+        <div id="achievement-popup" class="achievement-popup" style="display: none;">
+            <div class="achievement-icon">🏆</div>
+            <h3 id="achievement-title">Achievement Unlocked!</h3>
+            <p id="achievement-description">You've accomplished something great!</p>
+            <button onclick="closeAchievement()" class="action-btn">Awesome!</button>
+        </div>
+
+        <!-- Floating Action Button -->
+        <button id="fab" class="fab" onclick="showQuickActions()" title="Quick Actions">⚡</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
